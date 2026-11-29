@@ -9,7 +9,7 @@
    =========================================================== */
 'use strict';
 
-var APP_VERSION = '1.1.0';
+var APP_VERSION = '1.1.1';
 
 /* ---------------- 常量 ---------------- */
 var METHODS = [
@@ -446,15 +446,18 @@ function renderAdd() {
   $('#saveBtn').textContent = d.editingId ? '保存修改' : '保存';
   $('#cancelEditBtn').hidden = !d.editingId;
 
-  /* 底部小结：填掉空白，顺便给个本月参照 */
-  var ym = mstr(new Date());
-  var mSum = 0, mCnt = 0;
+  /* 底部小结：本月 + 当日，都按当前所选日期算，补记旧日期时口径也一致 */
+  var day = d.date || dstr(new Date());
+  var ym = day.slice(0, 7);
+  var mSum = 0, mCnt = 0, tSum = 0, tCnt = 0;
   cache.expenses.forEach(function (e) {
-    if (e.month === ym) { mSum += e.amountCents; mCnt++; }
+    if (e.month !== ym && (e.date || '').slice(0, 7) !== ym) return;
+    mSum += e.amountCents; mCnt++;
+    if (e.date === day) { tSum += e.amountCents; tCnt++; }
   });
-  $('#addFoot').innerHTML = mCnt
-    ? '本月已记 <b>' + money(mSum) + '</b> · ' + mCnt + ' 笔'
-    : '本月还没记录，记下第一笔';
+  $('#addFoot').innerHTML =
+    '<div>' + (mCnt ? '本月已记 <b>' + money(mSum) + '</b> · ' + mCnt + ' 笔' : '本月还没记录，记下第一笔') + '</div>' +
+    '<div>' + (tCnt ? '本日已记 <b>' + money(tSum) + '</b> · ' + tCnt + ' 笔' : '本日还没记录') + '</div>';
 }
 
 function renderAmountOnly() {
