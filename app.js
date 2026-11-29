@@ -9,7 +9,7 @@
    =========================================================== */
 'use strict';
 
-var APP_VERSION = '1.1.1';
+var APP_VERSION = '1.1.2';
 
 /* ---------------- 常量 ---------------- */
 var METHODS = [
@@ -456,8 +456,8 @@ function renderAdd() {
     if (e.date === day) { tSum += e.amountCents; tCnt++; }
   });
   $('#addFoot').innerHTML =
-    '<div>' + (mCnt ? '本月已记 <b>' + money(mSum) + '</b> · ' + mCnt + ' 笔' : '本月还没记录，记下第一笔') + '</div>' +
-    '<div>' + (tCnt ? '本日已记 <b>' + money(tSum) + '</b> · ' + tCnt + ' 笔' : '本日还没记录') + '</div>';
+    '<div>' + (tCnt ? '今日已记 <b>' + money(tSum) + '</b> · ' + tCnt + ' 笔' : '今日还没记录') + '</div>' +
+    '<div>' + (mCnt ? '本月已记 <b>' + money(mSum) + '</b> · ' + mCnt + ' 笔' : '本月还没记录，记下第一笔') + '</div>';
 }
 
 function renderAmountOnly() {
